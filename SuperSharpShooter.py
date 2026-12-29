@@ -9,12 +9,21 @@
 
 from __future__ import print_function
 
-import base64, gzip, random, string, sys, argparse, re
+import base64, gzip, random, string, sys, argparse, re, os
 from jsmin import jsmin
 from modules import *
 from modules.defender import concat_rand
 from io import BytesIO
 from colorama import Fore
+
+# Directory holding this script (and the bundled templates/ package), so the
+# tool finds its templates whether run from the repo or pip/uv-installed.
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+def _resolve_template(f):
+	if f == "templates" or f.startswith("templates/") or f.startswith("templates" + os.sep):
+		return os.path.join(BASE_DIR, f)
+	return f
 
 BRED = Fore.LIGHTRED_EX
 BGREEN = Fore.LIGHTGREEN_EX
@@ -152,12 +161,12 @@ class SuperSharpShooter:
 		return x.args
 
 	def read_file(x, f):
-		with open(f, 'r') as fs:
+		with open(_resolve_template(f), 'r') as fs:
 			content = fs.read()
 		return content
 
 	def read_file_binary(x,f):
-		with open(f, 'rb') as F:
+		with open(_resolve_template(f), 'rb') as F:
 			content = F.read()
 		return content
 
@@ -545,6 +554,7 @@ End Sub"""
 		elif (x.payload_type == 5):
 			x.file_type = "vbe"
 
+		os.makedirs("output", exist_ok=True)
 		f = open("output/" + x.outputfile_payload, 'wb')
 		#print(payload)
 		if(x.payload_type == 8):
@@ -588,7 +598,10 @@ End Sub"""
 				x.template = ""
 				x.template = x.args.template
 				embedinhtml.run_embedInHtml(x.key, "./output/" + x.outputfile_payload, "./output/" + x.outputfile + ".html", x.template)
-if __name__ == "__main__":
+def main():
 	ss = SuperSharpShooter()
 	ss.validate_args()
 	ss.run()
+
+if __name__ == "__main__":
+	main()

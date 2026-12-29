@@ -8,3 +8,6 @@ output
 */bin/*
 */.vs/*
 */obj/*
+build
+*.egg-info
+dist

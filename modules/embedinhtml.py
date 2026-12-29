@@ -12,6 +12,9 @@ import base64
 import random
 import string
 
+# templates/ sits next to the modules/ package, both in the repo and once installed.
+_TPL_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "templates")
+
 # =====================================================================================
 # These are the MIME types that will be presented to the user (even if some are fake)
 
@@ -188,9 +191,9 @@ def run_embedInHtml(key, fileName, outFileName, template_name):
                         if (template_choice < 1 or template_choice > 6):
                             raise Exception
                         if(template_choice == 1):
-                            templatesource = "./templates/sharepoint.tpl"
+                            templatesource = os.path.join(_TPL_DIR, "sharepoint.tpl")
                         elif(template_choice == 2):
-                            templatesource = "./templates/mcafee.tpl"
+                            templatesource = os.path.join(_TPL_DIR, "mcafee.tpl")
                         break
                     except:
                         print("\033[1;31m[!]\033[0;0m Incorrect choice")
@@ -198,7 +201,7 @@ def run_embedInHtml(key, fileName, outFileName, template_name):
                 templatesource = input("\033[1;34m[*]\033[0;0m Provide full path to custom template\n")
 
         else:
-            templatesource = "./templates/%s.tpl" % template_name
+            templatesource = os.path.join(_TPL_DIR, "%s.tpl" % template_name)
 
         resultHTML = convertFromTemplate(params, templatesource)
 

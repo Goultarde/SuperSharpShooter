@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "supersharpshooter"
+version = "3.1.0"
+description = "Payload generation framework (CSharp and DotNetToJScript), SuperSharpShooter fork"
+readme = "Readme.md"
+requires-python = ">=3.7"
+dependencies = [
+    "jsmin==3.0.1",
+    "colorama==0.4.6",
+]
+
+[project.scripts]
+supersharpshooter = "SuperSharpShooter:main"
+
+[tool.setuptools]
+# Flat layout: declare explicitly so the C# source dirs are not misread as packages.
+py-modules = ["SuperSharpShooter"]
+packages = ["modules", "templates"]
+
+[tool.setuptools.package-data]
+# templates/ is a data-only package; ship every harness and template file.
+templates = ["*.js", "*.vbs", "*.vba", "*.hta", "*.wsf", "*.cs", "*.tpl"]
